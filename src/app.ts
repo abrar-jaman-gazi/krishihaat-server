@@ -1,5 +1,5 @@
 
-import express, { type ErrorRequestHandler } from "express";
+import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
@@ -7,10 +7,8 @@ import globalErrorHandler from "./middlewares/globalErrorHandler.js";
 
 const app = express();
 
-// Security middleware
 app.use(helmet());
 
-// CORS configuration
 app.use(
   cors({
     origin: process.env.CLIENT_URL || "http://localhost:3000",
@@ -18,14 +16,10 @@ app.use(
   })
 );
 
-// Request logging
 app.use(morgan("dev"));
-
-// Body parser
 app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true }));
 
-// Welcome route
 app.get("/", (_req, res) => {
   res.status(200).json({
     success: true,
@@ -34,7 +28,6 @@ app.get("/", (_req, res) => {
   });
 });
 
-// Health check route
 app.get("/api/health", (_req, res) => {
   res.status(200).json({
     success: true,
@@ -44,7 +37,7 @@ app.get("/api/health", (_req, res) => {
   });
 });
 
-// 404 handler
+// Handle unknown API routes
 app.use((_req, res) => {
   res.status(404).json({
     success: false,
@@ -52,21 +45,7 @@ app.use((_req, res) => {
   });
 });
 
-// Global error handler
-const errorHandler: ErrorRequestHandler = (
-  err,
-  _req,
-  res,
-  _next
-) => {
-  console.error("Server Error:", err);
-
-  res.status(err.status || 500).json({
-    success: false,
-    message: err.message || "Internal server error",
-  });
-};
-
+// Centralized error handling must remain last
 app.use(globalErrorHandler);
 
 export default app;
