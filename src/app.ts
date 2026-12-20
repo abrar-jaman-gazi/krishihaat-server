@@ -3,6 +3,7 @@ import express, { type ErrorRequestHandler } from "express";
 import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
+import globalErrorHandler from "./middlewares/globalErrorHandler.js";
 
 const app = express();
 
@@ -66,6 +67,6 @@ const errorHandler: ErrorRequestHandler = (
   });
 };
 
-app.use(errorHandler);
+app.use(globalErrorHandler);
 
 export default app;
