@@ -7,6 +7,7 @@ import { toNodeHandler } from "better-auth/node";
 
 import auth from "./config/auth.js";
 import globalErrorHandler from "./middlewares/globalErrorHandler.js";
+import cropRouter from "./modules/crop/crop.route.js";
 
 const app = express();
 
@@ -49,6 +50,9 @@ app.get("/api/health", (_req, res) => {
     environment: process.env.NODE_ENV || "development",
   });
 });
+
+// Crop management routes
+app.use("/api/crops", cropRouter);
 
 // Handle unknown routes
 app.use((_req, res) => {
