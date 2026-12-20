@@ -4,28 +4,27 @@ import AppError from "../utils/AppError.js";
 
 const globalErrorHandler: ErrorRequestHandler = (
   error,
-  req,
+  _req,
   res,
-  next
+  _next
 ) => {
+  const isDevelopment = process.env.NODE_ENV === "development";
+
   let statusCode = 500;
   let message = "Internal Server Error";
 
   if (error instanceof AppError) {
     statusCode = error.statusCode;
     message = error.message;
-  } else if (error instanceof Error) {
-    message = error.message;
-  }
-
-  if (process.env.NODE_ENV === "development") {
-    console.error("API Error:", error);
+  } else {
+    // Log unexpected errors for debugging.
+    console.error("Unexpected API Error:", error);
   }
 
   res.status(statusCode).json({
     success: false,
     message,
-    ...(process.env.NODE_ENV === "development" &&
+    ...(isDevelopment &&
       error instanceof Error && {
         stack: error.stack,
       }),
@@ -33,4 +32,3 @@ const globalErrorHandler: ErrorRequestHandler = (
 };
 
 export default globalErrorHandler;
-
