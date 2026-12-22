@@ -30,7 +30,10 @@ const auth = betterAuth({
   baseURL: process.env.BETTER_AUTH_URL || "http://localhost:5001",
 
   // Allow requests from the frontend application.
-  trustedOrigins: ["http://localhost:3000"],
+ trustedOrigins: [
+  process.env.CLIENT_URL || "http://localhost:3000",
+  "http://localhost:3000",
+],
 
   secret: betterAuthSecret,
 
