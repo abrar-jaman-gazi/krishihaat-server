@@ -118,10 +118,16 @@ const auth = betterAuth({
   // Use MongoDB ObjectIds for users.
   // Use UUIDs for other authentication records.
   advanced: {
-    database: {
-      generateId: false,
-    },
+  database: {
+    generateId: false,
   },
+
+  defaultCookieAttributes: {
+    sameSite: "none",
+    secure: true,
+    httpOnly: true,
+  },
+},
 });
 
 export default auth;
