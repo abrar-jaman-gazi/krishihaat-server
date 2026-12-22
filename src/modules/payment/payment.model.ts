@@ -1,4 +1,3 @@
-
 import mongoose, { Schema } from "mongoose";
 import type { IPayment } from "./payment.interface.js";
 
@@ -84,6 +83,11 @@ const paymentSchema = new Schema<IPayment>(
       trim: true,
       sparse: true,
       unique: true,
+    },
+
+    refundReason: {
+      type: String,
+      enum: ["stock_unavailable", "buyer_cancellation"],
     },
 
     refundedAmount: {

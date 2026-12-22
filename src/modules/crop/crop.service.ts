@@ -53,6 +53,11 @@ const getAllCrops = async () => {
   return Crop.find({ isActive: true }).sort({ name: 1 });
 };
 
+// Admin: get all crops, including inactive crops.
+const getAllCropsForAdmin = async () => {
+  return Crop.find().sort({ createdAt: -1 });
+};
+
 // Get one active crop by ID.
 const getCropById = async (id: string) => {
   if (!mongoose.isValidObjectId(id)) {
@@ -76,7 +81,10 @@ const createCrop = async (payload: CreateCropInput) => {
   const slug = createSlug(payload.name);
 
   if (!slug) {
-    throw new AppError("Crop name cannot generate a valid slug.", 400);
+    throw new AppError(
+      "Crop name cannot generate a valid slug.",
+      400
+    );
   }
 
   try {
@@ -201,6 +209,7 @@ const deleteCrop = async (id: string) => {
 
 export const cropService = {
   getAllCrops,
+  getAllCropsForAdmin,
   getCropById,
   createCrop,
   updateCrop,

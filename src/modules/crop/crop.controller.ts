@@ -35,6 +35,20 @@ const getAllCrops: RequestHandler = catchAsync(
   }
 );
 
+// Admin: get all crops, including inactive crops.
+const getAllCropsForAdmin: RequestHandler = catchAsync(
+  async (_req, res) => {
+    const crops = await cropService.getAllCropsForAdmin();
+
+    sendResponse(res, {
+      success: true,
+      statusCode: 200,
+      message: "All crops retrieved successfully.",
+      data: crops,
+    });
+  }
+);
+
 // Get a single crop.
 const getCropById: RequestHandler = catchAsync(
   async (req, res) => {
@@ -149,6 +163,7 @@ const deleteCrop: RequestHandler = catchAsync(
 
 export const cropController = {
   getAllCrops,
+  getAllCropsForAdmin,
   getCropById,
   createCrop,
   updateCrop,

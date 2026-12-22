@@ -1,4 +1,3 @@
-
 import type { Types } from "mongoose";
 
 export type PaymentStatus =
@@ -9,6 +8,10 @@ export type PaymentStatus =
   | "refunded";
 
 export type PaymentMethod = "stripe";
+
+export type RefundReason =
+  | "stock_unavailable"
+  | "buyer_cancellation";
 
 export interface IPayment {
   orderId: Types.ObjectId;
@@ -26,6 +29,7 @@ export interface IPayment {
 
   failureReason?: string;
   refundId?: string;
+  refundReason?: RefundReason;
   refundedAmount?: number;
   refundedAt?: Date;
 

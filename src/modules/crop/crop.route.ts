@@ -11,6 +11,16 @@ const router = Router();
 
 // Public routes
 router.get("/", cropController.getAllCrops);
+
+// Admin-only: get all crops, including inactive crops.
+// Keep this route before "/:id".
+router.get(
+  "/admin/all",
+  verifyToken,
+  verifyAdmin,
+  cropController.getAllCropsForAdmin
+);
+
 router.get("/:id", cropController.getCropById);
 
 // Admin-only routes

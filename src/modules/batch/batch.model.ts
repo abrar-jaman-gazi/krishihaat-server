@@ -1,4 +1,3 @@
-
 import mongoose, { Schema } from "mongoose";
 import type { IBatch } from "./batch.interface.js";
 
@@ -113,6 +112,13 @@ const batchSchema = new Schema<IBatch>(
       trim: true,
       maxlength: 300,
     },
+
+    // Atomic idempotency marker for successful order stock deductions.
+    stockDeductedOrderIds: {
+      type: [Schema.Types.ObjectId],
+      ref: "Order",
+      default: [],
+    },
   },
   {
     timestamps: true,
@@ -121,7 +127,6 @@ const batchSchema = new Schema<IBatch>(
   }
 );
 
-// Useful indexes for searching and filtering batches.
 batchSchema.index({ status: 1, harvestDate: 1 });
 batchSchema.index({ cropId: 1, status: 1 });
 batchSchema.index({ district: 1, status: 1 });
